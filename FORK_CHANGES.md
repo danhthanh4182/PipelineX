@@ -4,6 +4,7 @@ Mọi thay đổi ngoài `modules/`, `site/`, `industry/` ghi ở đây để kh
 
 | Ngày | File | Thay đổi | Lý do |
 |---|---|---|---|
+| 2026-12-19 | `skills/video-safe-zone-studio/`, `skills/.gitattributes`, `README.md` | Thêm skill kiểm tra Safe Zone, render biến thể MP4 và ghi manifest qua adapter gọi thủ công | Hậu xử lý sau khi Remotion xuất MP4 |
 | 2026-11-17 | `apps/worker/src/schedules.ts` | Lịch `content.translate` thêm `when: TRANSLATE_ENABLED !== "false"` | Site tiếng Anh: không dịch bài sang tiếng Trung (tốn lượt gọi model vô ích) |
 | 2026-11-17 | `.env.example` | Khai báo `TRANSLATE_ENABLED`, `VIDEO_MIN_SOURCES` | Test kiến trúc yêu cầu mọi biến môi trường phải có trong template |
 | 2026-11-17 | `apps/web/**` | Gemini dịch chữ giao diện sang tiếng Anh. Riêng khóa `kind` của changelog (`更新/优化/公告/下线`) vẫn giữ tiếng Trung vì nó là kiểu dữ liệu dùng chung với `packages/contracts` | Giao diện tiếng Anh |

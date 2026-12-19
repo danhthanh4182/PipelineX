@@ -1,0 +1,8 @@
+{
+  "input": "../../../.data/videos/1/short.mp4",
+  "outputDir": "../../../.data/videos/1/safezone",
+  "platform": "universal",
+  "preset": "fhd_9x16",
+  "sourceSize": "1080x1920",
+  "boxesFile": "sample-tech-news.json"
+}

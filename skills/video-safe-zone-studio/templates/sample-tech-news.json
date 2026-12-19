@@ -1,0 +1,6 @@
+[
+  {"id": "tech_tag_and_headline", "x": 93, "y": 240, "w": 834, "h": 160},
+  {"id": "broll_or_screenshot", "x": 93, "y": 420, "w": 834, "h": 640},
+  {"id": "source_lower_third", "x": 93, "y": 1080, "w": 834, "h": 120},
+  {"id": "voiceover_subtitles", "x": 93, "y": 1220, "w": 834, "h": 160}
+]

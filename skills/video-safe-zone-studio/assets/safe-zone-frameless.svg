@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title details">
+  <title id="title">universal 1080x1920 — frameless</title>
+  <desc id="details">Đỏ là vùng UI, xanh lá là Safe Zone. Viền trắng là khung, vàng là vùng End Screen; xanh lam và tím là crop lưới Reels.</desc>
+  <path fill="#f03f62" fill-opacity=".22" fill-rule="evenodd" d="M0 0H1080V1920H0Z M65 220H955V1440H65Z"/>
+  <rect x="65" y="220" width="890" height="1220" fill="none" stroke="#35f683" stroke-width="3" stroke-dasharray="12 9"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "platform": "youtube_16x9",
+  "preset": "fhd_16x9",
+  "sourceSize": "1920x1080",
+  "durationSeconds": 90,
+  "boxes": [
+    {"id": "header_tag", "x": 170, "y": 105, "w": 1050, "h": 108, "start": 0, "end": 12},
+    {"id": "broll_screenshot_chart", "x": 170, "y": 246, "w": 1160, "h": 434, "start": 12, "end": 70},
+    {"id": "source_lower_third", "x": 180, "y": 709, "w": 780, "h": 80, "start": 12, "end": 70},
+    {"id": "subtitles", "x": 300, "y": 932, "w": 940, "h": 66, "start": 0, "end": 70},
+    {"id": "cta_above_watermark", "x": 1350, "y": 802, "w": 420, "h": 82, "start": 60, "end": 70},
+    {"id": "end_screen_heading", "x": 176, "y": 118, "w": 530, "h": 92, "start": 70, "end": 90}
+  ]
+}

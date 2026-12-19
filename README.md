@@ -212,6 +212,12 @@ Mỗi đợt chạy sẽ tự động tạo video dài, video Short có kèm li�
 
 ---
 
+### Hậu xử lý Safe Zone
+
+Sau khi Remotion xuất `video.mp4` hoặc `short.mp4`, dùng [Video Safe Zone Studio](skills/video-safe-zone-studio/SKILL.md) để kiểm tra tọa độ bố cục và xuất thêm bản framed, frameless và debug. Chạy adapter thủ công với `job.json` và một `outputDir` riêng. [Job mẫu](skills/video-safe-zone-studio/templates/pipelinex-job.sample.json)
+
+---
+
 ### 3. Kết nối kênh YouTube
 
 1. Mở trình duyệt truy cập `http://localhost:3000/admin/videos`.

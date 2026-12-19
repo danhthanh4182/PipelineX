@@ -1,0 +1,16 @@
+{
+  "brand": "meliora_clothing",
+  "platform": "universal",
+  "preset": "fhd_9x16",
+  "sourceSize": "1080x1920",
+  "modes": ["framed", "frameless"],
+  "headline": "Set váy thanh lịch dạo phố",
+  "subline": "Form rũ nhẹ • Dễ phối giày bệt",
+  "ctaText": "Xem chi tiết trên Shopee",
+  "showGuideOverlay": false,
+  "boxes": [
+    {"id": "headline", "x": 93, "y": 256, "w": 740, "h": 110},
+    {"id": "subline", "x": 93, "y": 1180, "w": 740, "h": 70},
+    {"id": "ctaText", "x": 93, "y": 1310, "w": 420, "h": 76}
+  ]
+}

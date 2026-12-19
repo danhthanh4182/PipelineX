@@ -1,0 +1,5 @@
+[
+  {"id": "headline_clip_top", "x": 65, "y": 140, "w": 700, "h": 90},
+  {"id": "cta_hit_right_rail", "x": 560, "y": 1320, "w": 440, "h": 80},
+  {"id": "caption_hit_bottom_ui", "x": 93, "y": 1420, "w": 680, "h": 120}
+]

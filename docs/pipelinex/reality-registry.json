@@ -1,0 +1,151 @@
+{
+  "assetSources": {
+    "openverseAllowedLicenses": [
+      "cc0",
+      "pdm",
+      "by"
+    ],
+    "openverseForbidden": [
+      "nc",
+      "nd"
+    ],
+    "priority": [
+      "self-built-chart-from-claims",
+      "original-or-press-kit-with-credit",
+      "openverse-pexels-licensed",
+      "ai-illustration-labelled"
+    ],
+    "sculta": "hardware-3d only when no better original/press-kit image; label as illustration"
+  },
+  "channels": {
+    "articleSlotsICT": [
+      "08:00",
+      "13:00",
+      "17:00",
+      "20:00"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "pairPerArticle": true,
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "youtube"
+    ],
+    "productionStartICT": "12:21",
+    "tiktokBrandAccount": "@im.tin.cng.ngh6",
+    "verticalDelivery": "1080x1920",
+    "videoDeadlineICT": "20:30",
+    "youtube": {
+      "landscapeMin": "2560x1440",
+      "vertical": "shorts-only"
+    }
+  },
+  "gates": [
+    "claim-ledger-locked",
+    "humanizer-vi-en-before-voice",
+    "cover-three-surfaces-g21",
+    "music-per-video-mood-no-repeat-bed-18db-under-voice",
+    "asr-listen-back-zero-number-drift",
+    "three-way-article-asr-srt",
+    "qa-gate-layout-ocr",
+    "vision-qa-every-scene-plus-safe-overlay",
+    "duplicate-check-before-post",
+    "ai-label-native-plus-caption-line"
+  ],
+  "infrastructure": {
+    "concatMcp": "timeline work outside Remotion only when needed",
+    "heavyRender": "HostHatch VPS, single-flight heavy-run lock",
+    "localHeavy": "heavy-run-local lock",
+    "videoGenDefault": "muse2api (kenh2), accgiare backup (kenh1)"
+  },
+  "knownGaps": [
+    "Repo tests not green (web 61/65, video module 18/20 on Windows, per 2026-12-19 report); CI now runs on pipelinex branch + PRs",
+    "Safe-zone gate is automatic only for jobs declaring safezone-boxes.json; ShortVideo layout itself is not yet diemtin_tight-compliant (brand/captions/CTA outside x120-780)",
+    "Voice config hardcoded in templates, not read from space config",
+    "ASR scorer v3.5 and wide-design OCR gate not yet synced to HostHatch at last report",
+    "Evidence First demo not approved for production (owner: fix demo first)"
+  ],
+  "safeZone": {
+    "backgroundMayBleedFullFrame": true,
+    "bottomY": 1440,
+    "captionBottomY": 1416,
+    "captionDockDesign": "captionBottom 336 in 720x1280 design frame",
+    "frame": "1080x1920",
+    "headerY": 309,
+    "importantTextX": [
+      120,
+      780
+    ],
+    "referenceSkill": "video-safe-zone-studio profile diemtin_tight (house tight intersection); universal is looser and must not approve news production",
+    "rightEdgeSteps": [
+      {
+        "untilY": 720,
+        "xMax": 960
+      },
+      {
+        "fromY": 720,
+        "xMax": 877
+      },
+      {
+        "fromY": 840,
+        "xMax": 779
+      }
+    ],
+    "supersedes": "y300-1248 box (too conservative, floating captions; owner rejected 2026-12-19)",
+    "topY": 250,
+    "gate": "scripts/safe-zone-gate.mjs; pipeline shortrender gated when job declares safezone-boxes.json; CI check:gates + skill smoke"
+  },
+  "sourceOfTruth": "Production reality of Diem Tin Cong Nghe / Tech News Bulletin, audited 2026-12-19. This registry describes what production actually runs; PIPELINEX.md (2026-11-18) describes the original English-YouTube plan and is stale where it conflicts.",
+  "templateRules": {
+    "chooseByContent": true,
+    "financeNeverKinetic": true,
+    "introOutroSharedProductionComponents": true,
+    "kineticNeverDefault": true,
+    "visualStandard": {
+      "everySceneHasVisual": true,
+      "hookMustHaveGraphics": true,
+      "minRealGraphicsSceneShare": 0.6,
+      "noTwoConsecutiveTextOnlyScenes": true,
+      "visualReviewPassRequired": true
+    }
+  },
+  "templates": [
+    "kinetic",
+    "data-story",
+    "timeline",
+    "security-alert",
+    "news-flash",
+    "deal",
+    "top-n",
+    "versus",
+    "debate",
+    "essay-board",
+    "map",
+    "map-story",
+    "case-file",
+    "case-file-archive",
+    "chat-story",
+    "quiz",
+    "ledger",
+    "repo-spotlight",
+    "evidence-card"
+  ],
+  "version": "2026-12-19",
+  "voices": {
+    "en": {
+      "main": "kokoro:am_michael"
+    },
+    "note": "Templates hardcode voice strings; they do not read the space voice config dynamically. Sync manually on change.",
+    "vi": {
+      "backup1": "vieneu:Trúc Ly",
+      "backup2": "vieneu:Ngọc Huyền",
+      "main": "vieneu:Hải Đăng",
+      "retired": [
+        "Mai Anh"
+      ]
+    }
+  }
+}

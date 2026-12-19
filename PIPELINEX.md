@@ -4,6 +4,14 @@ Read this before working on PipelineX. It records what we are building, what has
 stand and what comes next. Technical changes to the AIHOT engine are logged in `FORK_CHANGES.md` (Vietnamese).
 The owner reads and writes Vietnamese; code, comments, commits and video content are English.
 
+> **2026-12-19 reality addendum:** production has outgrown parts of this document (bilingual
+> VI+EN pairs, Facebook/TikTok/YouTube, ~19 template families, visual-density standard,
+> humanizer + three-way gates, tight safe zone x120–780 / caption y1416). Audit, expansion
+> plan and the machine-readable registry live in `docs/pipelinex/REALITY-2026-12-19.md` and
+> `docs/pipelinex/reality-registry.json` (check: `node scripts/check-reality-registry.mjs`).
+> Where this file and the registry conflict on production facts, the registry wins; the
+> guardrail decisions below (free models, owner exceptions, gates) still stand.
+
 ## Goal
 
 Automated English YouTube news channels: every day each channel turns its news into a fact-checked long video

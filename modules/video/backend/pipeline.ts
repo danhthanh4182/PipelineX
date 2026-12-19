@@ -154,6 +154,33 @@ async function writeStory(storyId: number, dir: string): Promise<Record<string, 
   return { reports: usable.length };
 }
 
+/**
+ * Safe-zone gate (Phase 1, 2026-12-19): when a job declares its important-text
+ * boxes in `safezone-boxes.json`, they must pass the house tight profile
+ * (`diemtin_tight`: x120-780, top y250, bottom y1440 on 1080x1920) before the
+ * Short renders. A violation fails the shortrender step (recorded, long video
+ * stays ready) instead of shipping text under platform UI. Jobs without a
+ * boxes file are not gated yet — declaring boxes is the template's contract.
+ */
+export function safeZoneGate(dir: string): Promise<Record<string, unknown>> {
+  const boxes = path.join(dir, "safezone-boxes.json");
+  if (!existsSync(boxes)) return Promise.resolve({ safeZone: "skipped-no-boxes" });
+  const validator = path.join(ROOT, "skills", "video-safe-zone-studio", "scripts", "validate_safe_zone.py");
+  return new Promise((resolve, reject) => {
+    const child = spawn(python(), [validator, "diemtin_tight", "--preset", "fhd_9x16", "--boxes", boxes],
+      { cwd: ROOT, env: { ...rendererEnv() }, stdio: ["ignore", "pipe", "pipe"] });
+    let out = "";
+    child.stdout.on("data", (c: Buffer) => { out += c.toString(); });
+    child.stderr.on("data", (c: Buffer) => { out += c.toString(); });
+    child.on("error", reject);
+    child.on("close", (code) => {
+      appendFileSync(path.join(dir, "log.txt"), `\n=== safe-zone gate diemtin_tight exit ${code}\n${out}`);
+      if (code === 0) resolve({ safeZone: "pass-diemtin_tight" });
+      else reject(new Error(`safe-zone gate diemtin_tight failed: ${lastLines(out)}`));
+    });
+  });
+}
+
 /** Runs a video's steps from `from` on; the row records each step, its cost and the outcome. */
 export async function makeVideo(id: number, from: Step = "story"): Promise<void> {
   const video = await getVideo(id);
@@ -183,7 +210,10 @@ export async function makeVideo(id: number, from: Step = "story"): Promise<void>
       } else if (EXTRAS.includes(step)) {
         // Thumbnail and Short come after the long video: a failure is recorded, the video stays ready.
         if (shortFailed && step !== "thumbnail") { await recordStep(id, step, { skipped: "the Short's earlier step failed" }); continue; }
-        const outcome = await run(step, dir).catch((error: Error) => ({ error: error.message.slice(0, 300) }));
+        const extra = step as Exclude<Step, "story">;
+        const outcome = await (extra === "shortrender"
+          ? safeZoneGate(dir).then(() => run(extra, dir))
+          : run(extra, dir)).catch((error: Error) => ({ error: error.message.slice(0, 300) }));
         if ("error" in outcome && step !== "thumbnail") shortFailed = true;
         await recordStep(id, step, outcome);
       } else if (step === "verify" || step === "background") {

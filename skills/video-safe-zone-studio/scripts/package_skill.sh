@@ -31,6 +31,8 @@ check_boxes() {
 check_boxes sample-boxes-valid.json 0 universal --preset fhd_9x16
 check_boxes sample-boxes-violation.json 1 universal --preset fhd_9x16
 check_boxes sample-tech-news.json 0 universal --preset fhd_9x16
+check_boxes sample-diemtin-tight.json 0 diemtin_tight --preset fhd_9x16
+check_boxes sample-tech-news.json 1 diemtin_tight --preset fhd_9x16
 check_boxes sample-tech-news-shopee.json 0 shopee_video --preset fhd_9x16
 check_boxes sample-youtube-16x9.json 0
 
@@ -72,6 +74,7 @@ files = (
     "assets/safe-zone-framed.svg", "assets/safe-zone-frameless.svg",
     "templates/sample-boxes-valid.json", "templates/sample-boxes-violation.json",
     "templates/sample-tech-news.json", "templates/sample-tech-news-shopee.json",
+    "templates/sample-diemtin-tight.json",
     "templates/sample-youtube-16x9.json", "templates/campaign-props.json",
     "templates/pipelinex-job.sample.json",
     "scripts/validate_safe_zone.py", "scripts/render_dual.sh",

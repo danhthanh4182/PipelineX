@@ -9,6 +9,7 @@
     "uhd_4k_16x9": {"width": 3840, "height": 2160}
   },
   "platforms_9x16": {
+    "diemtin_tight": {"top": 0.1302, "bottom": 0.2500, "left": 0.1111, "right": 0.2778},
     "universal": {"top": 0.1146, "bottom": 0.2500, "left": 0.0602, "right": 0.1157},
     "tiktok": {"top": 0.0781, "bottom": 0.2500, "left": 0.0556, "right": 0.1111},
     "reels_ig": {"top": 0.1146, "bottom": 0.2188, "left": 0.0602, "right": 0.1111},
